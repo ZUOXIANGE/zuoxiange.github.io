@@ -1,16 +1,8 @@
 # 让 GitHub 把本仓库识别为 Markdown 仓库
-# 说明：GitHub 用 linguist 按文件类型统计语言占比，
-# 这里显式让 .md 参与统计，并把站点配置/模板/脚本排除在外。
+# GitHub 用 linguist 统计语言占比，而 Markdown 属于 prose 类型、默认不计入统计，
+# 所以这里先整体关闭统计，再单独放开 .md / .markdown。
 
-*.md linguist-detectable=true
-*.markdown linguist-detectable=true
+* linguist-detectable=false
 
-# 非内容文件不计入语言统计
-*.html linguist-detectable=false
-*.css linguist-detectable=false
-*.js linguist-detectable=false
-*.ps1 linguist-detectable=false
-*.toml linguist-detectable=false
-*.yml linguist-detectable=false
-*.yaml linguist-detectable=false
-*.json linguist-detectable=false
+*.md linguist-detectable=true linguist-documentation=false linguist-language=Markdown
+*.markdown linguist-detectable=true linguist-documentation=false linguist-language=Markdown
